@@ -1,6 +1,6 @@
 # PowerCodeApps Guide
 
-This guide supports the `xyz-powercodeapps` skill. It helps an agent create, run, build, and publish PAC-first React-based Power Apps code apps from VS Code for enterprise Power Platform users.
+This guide supports the `flux-powercodeapps` skill. It helps an agent create, run, build, and publish PAC-first React-based Power Apps code apps from VS Code for enterprise Power Platform users.
 
 Sources verified on 2026-07-02:
 
@@ -36,45 +36,45 @@ Sources verified on 2026-07-02:
 Users invoke this skill from Codex or a compatible agent surface in VS Code by naming it directly:
 
 ```text
-Use $xyz-powercodeapps to <task>.
+Use $flux-powercodeapps to <task>.
 ```
 
 Use these copy-paste prompts for common enterprise tasks:
 
 ```text
-Use $xyz-powercodeapps to scaffold a PAC-first React Power Apps code app named Expense Review in this VS Code workspace.
+Use $flux-powercodeapps to scaffold a PAC-first React Power Apps code app named Expense Review in this VS Code workspace.
 ```
 
 ```text
-Use $xyz-powercodeapps to connect this code app to Dataverse table accounts and generate typed CRUD service usage.
+Use $flux-powercodeapps to connect this code app to Dataverse table accounts and generate typed CRUD service usage.
 ```
 
 ```text
-Use $xyz-powercodeapps to connect this code app to Azure SQL table [dbo].[MobileDeviceInventory] using the shared_sql connector.
+Use $flux-powercodeapps to connect this code app to Azure SQL table [dbo].[MobileDeviceInventory] using the shared_sql connector.
 ```
 
 ```text
-Use $xyz-powercodeapps to add a SQL stored procedure data source and show how to call the generated service from React.
+Use $flux-powercodeapps to add a SQL stored procedure data source and show how to call the generated service from React.
 ```
 
 ```text
-Use $xyz-powercodeapps to connect this code app to a SharePoint list and implement read, create, update, delete, lookup, choice, and person-column handling.
+Use $flux-powercodeapps to connect this code app to a SharePoint list and implement read, create, update, delete, lookup, choice, and person-column handling.
 ```
 
 ```text
-Use $xyz-powercodeapps to connect this code app to a published Copilot Studio agent and invoke it from a React component.
+Use $flux-powercodeapps to connect this code app to a published Copilot Studio agent and invoke it from a React component.
 ```
 
 ```text
-Use $xyz-powercodeapps to add a Power Automate flow to this code app. Tell me if this requires the npm CLI instead of pac code.
+Use $flux-powercodeapps to add a Power Automate flow to this code app. Tell me if this requires the npm CLI instead of pac code.
 ```
 
 ```text
-Use $xyz-powercodeapps to configure telemetry with Azure Application Insights, CSP connect-src entries, and session correlation.
+Use $flux-powercodeapps to configure telemetry with Azure Application Insights, CSP connect-src entries, and session correlation.
 ```
 
 ```text
-Use $xyz-powercodeapps to prepare a Dev to Test to Prod deployment plan using solutionName, connection references, environment variables, and Power Platform Pipelines.
+Use $flux-powercodeapps to prepare a Dev to Test to Prod deployment plan using solutionName, connection references, environment variables, and Power Platform Pipelines.
 ```
 
 The agent should ask for missing IDs and never invent tenant, environment, solution, connector, connection, app, flow, agent, table, list, or stored procedure identifiers.
@@ -1051,18 +1051,18 @@ Corporate proxy or Zscaler issues:
 
 Good user prompts for this skill:
 
-- "Use $xyz-powercodeapps to scaffold a PAC-first React Power Apps code app named Expense Review in my current VS Code workspace."
-- "Use $xyz-powercodeapps to convert this React/Vite app into a PAC code app and publish it to my dev environment."
-- "Use $xyz-powercodeapps to add a Dataverse action to this code app."
-- "Use $xyz-powercodeapps to connect this app to Dataverse table accounts and build typed CRUD UI."
-- "Use $xyz-powercodeapps to connect this app to Azure SQL table [dbo].[MobileDeviceInventory] and a stored procedure."
-- "Use $xyz-powercodeapps to connect this app to a SharePoint list with choice, lookup, and person fields."
-- "Use $xyz-powercodeapps to connect this app to a published Copilot Studio agent."
-- "Use $xyz-powercodeapps to add a Power Automate flow and explain the npm CLI requirement."
-- "Use $xyz-powercodeapps to configure Azure Application Insights and CSP for runtime telemetry."
-- "Use $xyz-powercodeapps to prepare an ALM plan with connection references, environment variables, solutionName, and pipelines."
-- "Use $xyz-powercodeapps to diagnose why Local Play is failing in Edge."
-- "Use $xyz-powercodeapps to prepare production publishing commands, but do not push yet."
+- "Use $flux-powercodeapps to scaffold a PAC-first React Power Apps code app named Expense Review in my current VS Code workspace."
+- "Use $flux-powercodeapps to convert this React/Vite app into a PAC code app and publish it to my dev environment."
+- "Use $flux-powercodeapps to add a Dataverse action to this code app."
+- "Use $flux-powercodeapps to connect this app to Dataverse table accounts and build typed CRUD UI."
+- "Use $flux-powercodeapps to connect this app to Azure SQL table [dbo].[MobileDeviceInventory] and a stored procedure."
+- "Use $flux-powercodeapps to connect this app to a SharePoint list with choice, lookup, and person fields."
+- "Use $flux-powercodeapps to connect this app to a published Copilot Studio agent."
+- "Use $flux-powercodeapps to add a Power Automate flow and explain the npm CLI requirement."
+- "Use $flux-powercodeapps to configure Azure Application Insights and CSP for runtime telemetry."
+- "Use $flux-powercodeapps to prepare an ALM plan with connection references, environment variables, solutionName, and pipelines."
+- "Use $flux-powercodeapps to diagnose why Local Play is failing in Edge."
+- "Use $flux-powercodeapps to prepare production publishing commands, but do not push yet."
 
 ## Agent Output Checklist
 

@@ -1,5 +1,5 @@
 ---
-name: xyz-powercodeapps
+name: flux-powercodeapps
 description: Build, run, integrate, monitor, and publish PAC-first React-based Power Apps code apps for enterprise Power Platform users. Use when Codex needs to scaffold a Power Apps code app in VS Code, configure PAC CLI or pac code commands, authenticate to a Power Platform environment, add Dataverse, SQL, SharePoint, custom connector/custom API, Copilot Studio, or Power Automate integrations, configure telemetry or Azure Application Insights, embed code apps in iframes, troubleshoot data-source/proxy issues, run locally, build, publish, deploy to Power Platform, or prepare enterprise-ready guidance for app sharing, ALM, CSP, connection references, environment variables, and production governance.
 ---
 
