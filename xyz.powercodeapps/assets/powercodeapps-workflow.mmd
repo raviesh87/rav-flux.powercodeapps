@@ -1,0 +1,29 @@
+flowchart LR
+    A["VS Code workspace"] --> B["Verify tools: Node, npm, Git, PAC"]
+    B --> C["Authenticate: pac auth create/select"]
+    C --> D["Scaffold React/Vite code app"]
+    D --> E["Install npm dependencies"]
+    E --> F["Initialize: pac code init"]
+    F --> G{"Integration needed?"}
+    G -- "Dataverse" --> H["pac code add-data-source -a dataverse"]
+    G -- "SQL / SharePoint / connectors" --> I["pac connection list + pac code add-data-source"]
+    G -- "Copilot Studio" --> J["Add shared_microsoftcopilotstudio connector"]
+    G -- "Power Automate flow" --> K["npm CLI: power-apps add-flow"]
+    G -- "Telemetry" --> L["App Insights logger + CSP connect-src"]
+    H --> M["Develop React UI and generated services"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+    M --> N["Run locally: npm run dev"]
+    N --> O["PAC local support: pac code run"]
+    O --> P["Debug: DevTools, apihub.net, dynamics.com"]
+    P --> Q["Build: npm run build"]
+    Q --> R{"Publish approved?"}
+    R -- "No" --> S["Stop with commands and checklist"]
+    R -- "Yes" --> T["Publish: pac code push --solutionName"]
+    T --> U["Verify app URL, data, flows, agent, telemetry"]
+    U --> V["Share, pipeline, govern"]
+
+    F -. "Newer npm CLI alternative" .-> W["power-apps init"]
+    W -.-> X["power-apps push"]

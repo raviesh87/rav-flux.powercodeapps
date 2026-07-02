@@ -1,0 +1,209 @@
+PowerCodeApps Enterprise Guidelines
+===================================
+
+Purpose
+-------
+Use these guidelines when building PAC-first React-based Power Apps code apps from VS Code with Power Platform CLI.
+
+Default CLI Policy
+------------------
+1. Default to PAC-first for this skill:
+   pac auth create --environment "<environment-id-or-url-or-name>"
+   pac code init
+   pac code run
+   pac code push
+
+2. Use PAC CLI for authentication profile management:
+   pac auth create --environment "<environment-id-or-url-or-name>"
+   pac auth list
+   pac auth select --index <profile-index>
+
+3. Tell users that Microsoft marks pac code as preview and documents the Power Apps npm CLI as the newer path intended to replace pac code commands.
+
+4. Use the Power Apps npm CLI only when the user asks for the newer path, the existing project already uses it, or PAC code commands are unavailable:
+   npm install -g @microsoft/power-apps
+   power-apps init
+   power-apps push
+
+5. Use the Power Apps npm CLI for features Microsoft documents as npm-only:
+   power-apps list-flows
+   power-apps add-flow
+   power-apps remove-flow
+   power-apps find-dataverse-api
+   power-apps add-dataverse-api
+
+Required Enterprise Inputs
+--------------------------
+- App display name.
+- Local project folder name.
+- Target environment ID, URL, unique name, or friendly name.
+- Confirmation that code apps are enabled in the environment.
+- Publishing target: development, test, UAT, production, or shared environment.
+- Solution unique name, when ALM requires solution association.
+- Data sources, connectors, Dataverse assets, and connection references.
+- SQL datasets, schema-qualified tables, stored procedures, and gateway/firewall requirements.
+- SharePoint site URLs, list names, and special columns such as choice, lookup, and person/group.
+- Copilot Studio connection ID and published agent name.
+- Power Automate flow ID, solution ownership, trigger type, and connection access.
+- Telemetry target, CSP requirements, and Application Insights connection-string strategy.
+- User confirmation before production or shared-environment publishing.
+
+Security Rules
+--------------
+- Never place secrets, tokens, passwords, certificates, connection strings, private keys, or sensitive organization data in React source that will be bundled.
+- Retrieve protected data from managed data sources only after Microsoft Entra authentication and authorization.
+- Treat compiled static assets as public from an IP restriction perspective.
+- Use Conditional Access for location and IP-based controls.
+- Respect Data Loss Prevention policy, tenant isolation, app sharing limits, consent policies, app quarantine, and admin governance.
+- Confirm connector permission and consent behavior for intended end users.
+- Use connection references for enterprise ALM instead of binding apps directly to maker-specific connections when possible.
+- Use environment variables for dataset and table values that differ by environment.
+- Confirm DLP policy before adding connectors such as SQL, SharePoint, custom connectors, Copilot Studio, and Logic flows.
+- Do not log prompts, personal data, records, connector payloads, or regulated data into telemetry unless enterprise policy explicitly allows it.
+
+Development Rules
+-----------------
+- Use React, TypeScript, Vite, Node.js LTS, and npm unless the user requests a different framework.
+- Keep generated CLI metadata such as power.config.json under source control, but do not hand-edit it unless there is a clear documented reason.
+- Run npm install before local development if dependencies may be stale.
+- Run npm run build before publishing.
+- Run lint, test, format, or typecheck scripts when present in package.json.
+- Keep source code in standard Git repositories because code apps do not support Power Platform Git integration.
+- Keep app configuration environment-aware and avoid hard-coded production values.
+- Do not hand-write connector HTTP calls when generated model and service files exist.
+- Re-add data sources after schema changes when PAC does not provide a typed-service refresh path.
+- Use browser DevTools to inspect connector calls with apihub.net and Dataverse calls with dynamics.com.
+- For Power Apps client library v1.0 or later, do not use the old initialize() pattern.
+- Use setConfig for optional platform behavior such as telemetry.
+
+Data Integration Rules
+----------------------
+- For generic connectors, collect API name and connection ID from pac connection list.
+- For nontabular connectors, use pac code add-data-source -a <apiName> -c <connectionId>.
+- For tabular connectors, include dataset and table names.
+- For connection references, collect solution ID and connection reference logical name, then use -cr and -s.
+- Copy dataset, table, list, and stored procedure names exactly from PAC output.
+- Treat Excel Online (Business) and Excel Online (OneDrive) as unsupported connector data sources for code apps unless Microsoft documentation changes.
+- Do not invent connector IDs, connection IDs, table names, list names, or stored procedure names.
+
+Custom API Rules
+----------------
+- Expose custom backend APIs through enterprise-approved hosting such as Azure Functions, Azure App Service, or API Management.
+- Prefer API Management when governance, policy enforcement, throttling, or custom connector creation is required.
+- Create or update the custom connector before adding it to the code app.
+- Do not leave sample or anonymous APIs in production.
+- Keep backend secrets in Azure, API Management, Key Vault, or connector configuration, not React source.
+
+Dataverse Rules
+---------------
+- Add tables with pac code add-data-source -a dataverse -t <table-logical-name>.
+- Use generated service methods for create, get, getAll, update, and delete.
+- Exclude read-only/system-managed columns during create.
+- Include only changed columns during update.
+- Use select, filter, top, orderBy, and paging options instead of retrieving unnecessary data.
+- Use metadata to drive labels, validation, lookup UI, and localization when needed.
+- Explain unsupported scenarios: polymorphic lookups, FetchXML, alternate keys, schema metadata CRUD, and deleting Dataverse data sources through PAC CLI.
+- Use npm CLI for Dataverse actions/functions; do not claim PAC supports add-dataverse-api.
+
+SQL Rules
+---------
+- Use shared_sql with pac code list-datasets, list-tables, and list-sql-stored-procedures.
+- Use schema-qualified table names such as [dbo].[TableName].
+- Add stored procedures with -sp.
+- Prefer stored procedures for server-side business operations.
+- Keep SQL credentials and secrets out of React code. Connections own authentication.
+- Validate generated service result shapes before wiring UI.
+
+SharePoint Rules
+----------------
+- Use shared_sharepointonline with dataset as the SharePoint site URL and table as the list name.
+- Code apps can perform SharePoint list CRUD with generated services.
+- For choice, lookup, and person/group columns, send expanded objects and omit generated internal # properties in create/update payloads.
+- Use getReferencedEntity to populate dropdown options.
+- Do not represent SharePoint forms integration as supported for code apps.
+- Do not claim document-processing APIs, item synchronization, or permission changes are supported by generated SharePoint services; use a custom service if the enterprise accepts that design.
+
+Copilot Studio Rules
+--------------------
+- Require a published Copilot Studio agent in the target environment.
+- Add the connector with pac code add-data-source -a shared_microsoftcopilotstudio -c <connectionId>.
+- Get the agent name from the Web app channel connection string and copy it exactly.
+- Use ExecuteCopilotAsyncV2 for synchronous responses.
+- Parse agent responses defensively and handle JSON strings, empty responses, and casing variations.
+- Confirm the agent is governed, published, and approved before production use.
+
+Power Automate Flow Rules
+-------------------------
+- Flow integration is npm CLI only in Microsoft docs; it is not available in pac code.
+- Only solution-aware instant cloud flows with the Power Apps trigger are supported.
+- The maker must have access to the flow and underlying connections.
+- End users need runtime permissions to invoke the flow.
+- Re-run power-apps add-flow after flow signature or connection changes.
+- Validate mixed PAC-first plus npm-flow workflows in development before standardizing.
+
+Telemetry And CSP Rules
+-----------------------
+- Separate PAC CLI command telemetry from runtime app telemetry.
+- Configure PAC code command telemetry through .powerapps-cli/userSettings.json when needed.
+- Use Application Insights or another approved monitoring tool for runtime app metrics.
+- Wire runtime metrics through setConfig logger/logMetric.
+- Use getContext for appId, environmentId, sessionId, tenantId, and user context only when policy allows.
+- Add telemetry endpoints to CSP connect-src.
+- Review CSP violations in browser DevTools before production rollout.
+
+Embedding Rules
+---------------
+- Embed only deployed code app play URLs.
+- Add external host origins to CSP frame-ancestors before iframe rollout.
+- Only users in the same tenant can access embedded code apps unless a documented tenant access pattern applies.
+- Include iframe allow attributes only for capabilities the app actually needs.
+- Do not claim native desktop/mobile embedding is supported.
+
+Proxy And Network Rules
+-----------------------
+- For fetch failed, timeout, DNS, reset, or TLS chain errors, verify corporate proxy/firewall and Power Platform endpoint allowlisting.
+- Use pac env who and power.config.json to detect environment mismatch.
+- Use NODE_EXTRA_CA_CERTS only through enterprise-approved certificate trust procedures.
+- Do not use NODE_TLS_REJECT_UNAUTHORIZED=0 except as a short diagnostic with explicit approval, and never persist it.
+
+Local Run Rules
+---------------
+- Start with npm run dev.
+- Open the Local Play URL from terminal output.
+- Use the same browser profile as the target Power Platform tenant.
+- If Chrome or Microsoft Edge blocks local network access to localhost, follow the browser prompt or enterprise browser policy.
+- For embedded local scenarios, verify iframe allow attributes include local-network-access when needed.
+
+Publishing Rules
+----------------
+- Never publish to production without explicit confirmation in the current conversation.
+- Echo the target app display name and environment before running a push command.
+- For PAC-first projects, use npm run build and pac code push.
+- For npm CLI projects, use npm run build and power-apps push.
+- Capture and report the returned Power Apps URL.
+- After publishing, verify the app opens, loads host context, and reaches required data sources.
+- After publishing, verify Copilot Studio agent calls, Power Automate flow execution, telemetry emission, CSP reports, and connector consent prompts when those features are present.
+
+ALM Rules
+---------
+- Use development, test, UAT, and production environments according to enterprise release policy.
+- Associate apps with a Dataverse solution when the organization requires solution-based ALM.
+- Prefer a non-default solution and preferred solution for code app work.
+- Use --solutionName when pushing to a specific solution.
+- Use connection references and environment variables before moving across Dev, Test, UAT, and Prod.
+- Use Power Platform Pipelines for stage promotion when the app is in a solution.
+- Do not assume service principals can create or own code apps.
+- Document manual admin steps, such as enabling code apps or configuring DLP, when the agent cannot perform them.
+- Keep generated commands repeatable and parameterized for pipelines where possible.
+- Do not claim solution packager or Power Platform source code integration supports code apps when Microsoft lists those as limitations.
+
+User Communication Rules
+------------------------
+- State that this skill defaults to PAC-first.
+- Explain that pac code is preview and has a newer npm CLI replacement path when relevant.
+- Use placeholders for unknown tenant, environment, solution, connector, and app IDs.
+- Do not invent IDs.
+- Provide exact commands in PowerShell form for VS Code users on Windows.
+- Report any command that could not be run because it required authentication, tenant prompts, network access, or production approval.
+- When a requested capability is npm-only, say so directly and show the npm CLI commands alongside the PAC-first workflow.
+- For each integration, report the identifiers still needed from the user or admin.
