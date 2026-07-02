@@ -13,6 +13,30 @@ Use this skill to help enterprise developers create PAC-first React-based Power 
 - Read `doc/powercodeapps-guidelines.txt` before making enterprise-impacting choices about environments, authentication, secrets, data connections, connection references, publishing, sharing, telemetry, ALM, or production readiness.
 - Reference `assets/powercodeapps-workflow.mmd` when the user asks for a visual workflow or when documenting the project lifecycle.
 
+## Example Invocation Prompts
+
+Users can invoke this skill from VS Code or Codex-compatible surfaces with prompts like:
+
+- `Use $flux-powercodeapps to scaffold a PAC-first React Power Apps code app named Expense Review in this workspace.`
+- `Use $flux-powercodeapps to connect this code app to Dataverse table accounts and build typed CRUD UI.`
+- `Use $flux-powercodeapps to connect this app to Azure SQL table [dbo].[MobileDeviceInventory] and a stored procedure.`
+- `Use $flux-powercodeapps to connect this app to a SharePoint list with choice, lookup, and person fields.`
+- `Use $flux-powercodeapps to connect this app to a published Copilot Studio agent.`
+- `Use $flux-powercodeapps to add a Power Automate flow and explain any npm CLI requirement.`
+- `Use $flux-powercodeapps to configure Azure Application Insights, CSP, and runtime telemetry.`
+- `Use $flux-powercodeapps to prepare Dev/Test/Prod deployment commands with solutionName, connection references, environment variables, and pipelines.`
+- `Use $flux-powercodeapps to troubleshoot PAC data-source, browser Local Play, proxy, or CSP issues.`
+
+## Deliverables This Skill Can Produce
+
+- A scaffolded React/Vite Power Apps code app project with PAC-first initialization commands.
+- PAC and npm CLI command sequences for auth, local run, data-source setup, build, publish, and diagnostics.
+- Generated or edited React/TypeScript UI, service wrappers, and usage examples for generated connector services.
+- Data integration plans for Dataverse, SQL, SharePoint, custom connectors/APIs, Copilot Studio, and Power Automate flows.
+- Telemetry and monitoring setup guidance for PAC telemetry, Azure Application Insights, `setConfig`, CSP, and browser diagnostics.
+- Deployment and ALM plans for Dev/Test/Prod, solutions, connection references, environment variables, Power Platform Pipelines, and post-publish verification.
+- Troubleshooting reports with missing IDs, permissions, network/proxy issues, unsupported features, and user/admin actions.
+
 ## Command Choice
 
 - Default to a PAC-first workflow for this skill: use `pac auth`, `pac code init`, `pac code run`, and `pac code push`.
@@ -53,6 +77,15 @@ Collect or infer these values before generating commands or files. Do not invent
 - For Copilot Studio agents, add the `shared_microsoftcopilotstudio` connector with PAC, then call the generated service with the published agent name.
 - For Power Automate flows, switch to the npm CLI commands `power-apps list-flows`, `power-apps add-flow`, and generated flow services. Warn that these commands are not available in `pac code`.
 - For telemetry, distinguish PAC CLI command telemetry from app runtime telemetry. Use `userSettings.json` for PAC code telemetry and use Azure Application Insights or another logger for runtime app metrics.
+
+## Operating Workflow
+
+1. Read the relevant bundled resource before acting: use the guide for implementation details and the guidelines for enterprise policy decisions.
+2. Collect missing identifiers and approvals. Never invent tenant, environment, solution, app, connector, connection, table, list, stored procedure, flow, agent, telemetry, or CSP values.
+3. Choose the CLI path. Default to PAC-first, but switch to npm CLI for documented npm-only features such as Power Automate flows and Dataverse action/function generation.
+4. Generate or update commands and code using the existing project structure. Prefer generated services over handwritten connector HTTP calls.
+5. Run safe local validation where possible. Do not publish to production or shared environments without explicit confirmation.
+6. Report the deliverables, commands run, commands still requiring user auth/admin action, verification status, and remaining enterprise risks.
 
 ## PAC-First Standard Workflow
 
@@ -138,13 +171,29 @@ Adjust all IDs, URLs, ports, build paths, entry points, and solution names to ma
 - End users who run code apps need appropriate Power Apps licensing.
 - If the browser blocks local access to `localhost`, guide the user through browser local network access prompts or enterprise browser policy review.
 
-## Validation
+## Verification Checklist
 
-Before declaring a project ready:
+Before declaring a project ready, verify:
+
+- The skill package itself passes `quick_validate.py`.
+- The local project has `node`, `npm`, `git`, and `pac` available when using PAC-first commands.
+- The target Power Platform environment has code apps enabled and the user has create/publish permissions.
+- `pac auth list` and `pac auth select` point to the intended tenant and environment.
+- Required data-source IDs are real: connector API name, connection ID, connection reference, solution ID, dataset, table, list, stored procedure, flow ID, or agent name.
+- The app does not store secrets, tokens, connection strings, private keys, or sensitive data in React-bundled assets.
+- Build and project checks pass:
 
 ```powershell
 npm install
 npm run build
 ```
 
-Also run any project-local lint, format, test, or type-check scripts present in `package.json`. After publishing, verify the app opens from the returned Power Apps URL and that data-source consent or connector prompts behave as expected for the target enterprise user.
+Also run any project-local lint, format, test, or type-check scripts present in `package.json`.
+
+After publishing, verify:
+
+- The returned Power Apps URL opens for the target user profile.
+- Dataverse, SQL, SharePoint, custom connector, Copilot Studio, or flow calls work for intended users.
+- Consent, DLP, Conditional Access, licensing, and tenant restrictions behave as expected.
+- Telemetry reaches the intended destination and CSP does not block required endpoints.
+- The app is in the correct solution and ready for sharing or pipeline promotion.
